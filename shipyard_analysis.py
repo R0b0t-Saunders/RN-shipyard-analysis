@@ -27,17 +27,31 @@ df = pd.DataFrame(data, columns=["decade", "dockyard", "ships_built"])
 # --- 4. Pivot for plotting ---
 pivot = df.pivot(index="decade", columns="dockyard", values="ships_built")
 
-# --- 5. Plot ---
-plt.figure(figsize=(14, 7))
+# --- 5. Create two plots side by side ---
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(18, 7))
 
+# Plot 1: Annual ships built per decade
 for yard in pivot.columns:
-    plt.plot(pivot.index, pivot[yard], marker="o", label=yard)
+    ax1.plot(pivot.index, pivot[yard], marker="o", label=yard)
 
-plt.title("Synthetic Royal Navy Warship Construction by Dockyard (1700–2020)")
-plt.xlabel("Decade")
-plt.ylabel("Ships Built")
-plt.grid(True, linestyle="--", alpha=0.4)
-plt.legend(title="Dockyard", fontsize=8)
+ax1.set_title("Synthetic Royal Navy Warship Construction by Dockyard (1700–2020)", fontsize=12, fontweight='bold')
+ax1.set_xlabel("Decade")
+ax1.set_ylabel("Ships Built")
+ax1.grid(True, linestyle="--", alpha=0.4)
+ax1.legend(title="Dockyard", fontsize=8, loc='upper left')
+
+# Plot 2: Cumulative ships built per dockyard
+cumulative_pivot = pivot.cumsum()
+
+for yard in cumulative_pivot.columns:
+    ax2.plot(cumulative_pivot.index, cumulative_pivot[yard], marker="o", label=yard)
+
+ax2.set_title("Cumulative Warship Construction by Dockyard (1700–2020)", fontsize=12, fontweight='bold')
+ax2.set_xlabel("Decade")
+ax2.set_ylabel("Cumulative Ships Built")
+ax2.grid(True, linestyle="--", alpha=0.4)
+ax2.legend(title="Dockyard", fontsize=8, loc='upper left')
+
 plt.tight_layout()
 
 # --- 6. Save plot ---
