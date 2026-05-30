@@ -1,0 +1,32 @@
+name: Run Shipyard Analysis
+
+on:
+  workflow_dispatch:  # Allows manual trigger from Actions tab
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas matplotlib numpy
+
+      - name: Run analysis
+        run: python shipyard_analysis.py
+
+      - name: Upload plot as artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: shipyard-plot
+          path: outputs/shipyard_analysis.png
+          retention-days: 30
