@@ -30,8 +30,3 @@ env/
 .idea/
 *.swp
 *.swo
-
-# Output files
-outputs/
-*.png
-*.jpg
