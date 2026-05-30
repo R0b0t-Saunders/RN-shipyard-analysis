@@ -24,9 +24,10 @@ jobs:
       - name: Run analysis
         run: python shipyard_analysis.py
 
-      - name: Upload plot as artifact
-        uses: actions/upload-artifact@v3
-        with:
-          name: shipyard-plot
-          path: outputs/shipyard_analysis.png
-          retention-days: 30
+      - name: Commit and push plot
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add outputs/shipyard_analysis.png
+          git commit -m "Update shipyard analysis plot" || echo "No changes to commit"
+          git push
